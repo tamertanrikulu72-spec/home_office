@@ -76,6 +76,25 @@
             max-width: 25%;
             height: auto;
         }
+        .elec-schematic-pair {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 14px;
+            margin-bottom: 14px;
+        }
+        .elec-schematic-pair figure {
+            margin: 0;
+        }
+        .elec-schematic-pair img,
+        #panel-nmos-cs-1 .elec-schematic img {
+            max-width: 100%;
+            max-height: 250px;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            display: block;
+            margin: 0 auto;
+        }
     </style>
 </head>
 <body id="top">
@@ -266,6 +285,101 @@
                     <div id="vd-ll-result" class="elec-result" aria-live="polite" hidden></div>
                 </article>
             </div>
+
+            <!-- TOPIC 3: NMOS Common-Source Amplifier (Figure 4.14) -->
+            <div id="panel-nmos-cs-1" class="electronics-grid topic-panel" hidden>
+                <article id="nmos-cs-main" class="elec-card">
+                    <h2 data-i18n="nmosTitle">Ortak Kaynaklı (Common-Source) NMOS Yükselteç — Küçük İşaret Kazancı ve Giriş/Çıkış Dirençleri</h2>
+                    <p class="elec-summary" data-i18n="nmosSummary">Figure 4.14 devresi için önce DC çalışma noktasını ($V_{GSQ}, I_{DQ}, V_{DSQ}$) belirleyin, ardından küçük işaret parametreleri ($g_m, r_o$) ile giriş direnci ($R_i$), çıkış direnci ($R_o$) ve gerilim kazancını ($A_v = V_o / V_i$) hesaplayın.</p>
+
+                    <div class="elec-schematic-pair">
+                        <figure class="elec-schematic">
+                            <img src="/pictures/electronics/nmos_cst_1.png" alt="Figure 4.14 Ortak kaynaklı NMOS yükselteç devresi" loading="lazy">
+                            <figcaption data-i18n="nmosFig1Caption">Şekil 1: Ortak kaynaklı (Common-Source) NMOS yükselteç devresi — Figure 4.14 (nmos_cst_1.png)</figcaption>
+                        </figure>
+                        <figure class="elec-schematic">
+                            <img src="/pictures/electronics/nmos_cst_2.png" alt="Ortak kaynaklı NMOS küçük işaret eşdeğer devresi" loading="lazy">
+                            <figcaption data-i18n="nmosFig2Caption">Şekil 2: Küçük işaret (AC) eşdeğer devresi (nmos_cst_2.png)</figcaption>
+                        </figure>
+                    </div>
+
+                    <ol class="elec-steps">
+                        <li><strong data-i18n="nmosStep1">1. DC Kutuplama ve Q-Noktası ($V_{GSQ}, I_{DQ}, V_{DSQ}$):</strong>
+                            $$V_{GSQ} = \left(\frac{R_2}{R_1 + R_2}\right) V_{DD}, \quad I_{DQ} = K_n (V_{GSQ} - V_{TN})^2, \quad V_{DSQ} = V_{DD} - I_{DQ} R_D$$
+                        </li>
+                        <li><strong data-i18n="nmosStep2">2. Küçük İşaret Parametreleri ($g_m$ ve $r_o$):</strong>
+                            $$g_m = 2 K_n (V_{GSQ} - V_{TN}) = 2\sqrt{K_n I_{DQ}}, \quad r_o = \frac{1}{\lambda I_{DQ}}$$
+                        </li>
+                        <li><strong data-i18n="nmosStep3">3. Giriş ve Çıkış Dirençleri ($R_i$ ve $R_o$):</strong>
+                            $$R_i = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}, \quad R_o = r_o \parallel R_D = \frac{r_o R_D}{r_o + R_D}$$
+                        </li>
+                        <li><strong data-i18n="nmosStep4">4. Küçük İşaret Gerilim Kazancı ($A_v = V_o / V_i$):</strong>
+                            $$V_{gs} = \left(\frac{R_i}{R_i + R_{Si}}\right) V_i, \quad V_o = -g_m V_{gs} (r_o \parallel R_D) \implies A_v = \frac{V_o}{V_i} = -g_m (r_o \parallel R_D)\left(\frac{R_i}{R_i + R_{Si}}\right)$$
+                        </li>
+                    </ol>
+
+                    <div class="elec-calc-grid">
+                        <div>
+                            <label for="nmos-vdd">V<sub>DD</sub> (V)</label>
+                            <input type="number" id="nmos-vdd" value="3.3" step="0.1">
+                        </div>
+                        <div>
+                            <label for="nmos-rd">R<sub>D</sub> (k&Omega;)</label>
+                            <input type="number" id="nmos-rd" value="10" step="0.5">
+                        </div>
+                        <div>
+                            <label for="nmos-r1">R<sub>1</sub> (k&Omega;)</label>
+                            <input type="number" id="nmos-r1" value="140" step="1">
+                        </div>
+                        <div>
+                            <label for="nmos-r2">R<sub>2</sub> (k&Omega;)</label>
+                            <input type="number" id="nmos-r2" value="60" step="1">
+                        </div>
+                        <div>
+                            <label for="nmos-rsi">R<sub>Si</sub> (k&Omega;)</label>
+                            <input type="number" id="nmos-rsi" value="4" step="0.5">
+                        </div>
+                        <div>
+                            <label for="nmos-vtn">V<sub>TN</sub> (V)</label>
+                            <input type="number" id="nmos-vtn" value="0.4" step="0.05">
+                        </div>
+                        <div>
+                            <label for="nmos-kn">K<sub>n</sub> (mA/V<sup>2</sup>)</label>
+                            <input type="number" id="nmos-kn" value="0.5" step="0.05">
+                        </div>
+                        <div>
+                            <label for="nmos-lambda">&lambda; (V<sup>&minus;1</sup>)</label>
+                            <input type="number" id="nmos-lambda" value="0.02" step="0.005">
+                        </div>
+                    </div>
+
+                    <div class="elec-actions">
+                        <button type="button" id="nmos-calc-btn" class="btn btn-primary" data-i18n="btnCalculate">Sonuçları Göster</button>
+                    </div>
+                    <div id="nmos-result" class="elec-result" aria-live="polite" hidden></div>
+                </article>
+
+                <article id="nmos-load-line" class="elec-card">
+                    <h2 data-i18n="nmosLlTitle">DC Yük Doğrusu, Doyum (Saturation) Koşulu ve Q-Noktası Grafiği</h2>
+                    <p class="elec-summary" data-i18n="nmosLlSummary">NMOS yükseltecin doğrusal çalışması için Q-noktasının doyum bölgesinde ($V_{DSQ} > V_{DS(\text{sat})} = V_{GSQ} - V_{TN}$) kalması gerekir.</p>
+
+                    <figure class="elec-schematic">
+                        <img src="/pictures/electronics/nmos_cst_3.png" alt="NMOS DC yük doğrusu, geçiş noktası ve Q-noktası grafiği" loading="lazy">
+                        <figcaption data-i18n="nmosFig3Caption">Şekil 3: NMOS DC Yük Doğrusu, Geçiş Noktası ve Q-Noktası Grafiği (nmos_cst_3.png)</figcaption>
+                    </figure>
+
+                    <ol class="elec-steps">
+                        <li><strong data-i18n="nmosLlStep1">DC Yük Doğrusu Uç Noktaları ve Eğimi:</strong>
+                            $$I_D(\max) = \frac{V_{DD}}{R_D}, \quad V_{DS}(\text{kesim}) = V_{DD}, \quad \text{Eğim} = -\frac{1}{R_D}$$
+                        </li>
+                        <li><strong data-i18n="nmosLlStep2">Geçiş Noktası ve Doyum Koşulu:</strong>
+                            $$V_{DS(\text{sat})} = V_{GSQ} - V_{TN}, \quad \text{Doyum için } V_{DSQ} \ge V_{DS(\text{sat})}$$
+                        </li>
+                    </ol>
+
+                    <div id="nmos-ll-result" class="elec-result" aria-live="polite" hidden></div>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -308,6 +422,19 @@
                     title: "2. Voltage-Divider Bias BJT Circuit",
                     shortDesc: "R_IN(base) check, V_B, V_E, I_E, I_C, V_C, and V_CE calculation (Figure 8-5 / 2N3904)."
                 }
+            },
+            {
+                id: "nmos-common-source-1",
+                panelId: "panel-nmos-cs-1",
+                code: "KONU 03",
+                tr: {
+                    title: "nmos/ common source transistor-1",
+                    shortDesc: "Ortak kaynaklı NMOS yükselteç (Figure 4.14): Q-noktası, g_m, r_o, R_i, R_o ve küçük işaret gerilim kazancı A_v."
+                },
+                en: {
+                    title: "nmos/ common source transistor-1",
+                    shortDesc: "Common-source NMOS amplifier (Figure 4.14): Q-point, g_m, r_o, R_i, R_o, and small-signal voltage gain A_v."
+                }
             }
         ];
 
@@ -346,6 +473,19 @@
                 vdLlStep1: "Tam Thevenin Eşdeğeri:",
                 vdLlStep2: "Kesim Bölgesi (I_C = 0):",
                 vdLlStep3: "Doyum Bölgesi (V_CE ≈ 0 V):",
+                nmosTitle: "Ortak Kaynaklı (Common-Source) NMOS Yükselteç — Küçük İşaret Kazancı ve Giriş/Çıkış Dirençleri",
+                nmosSummary: "Figure 4.14 devresi için önce DC çalışma noktasını (V_GSQ, I_DQ, V_DSQ) belirleyin, ardından küçük işaret parametreleri (g_m, r_o) ile giriş direnci (R_i), çıkış direnci (R_o) ve gerilim kazancını (A_v = V_o / V_i) hesaplayın.",
+                nmosFig1Caption: "Şekil 1: Ortak kaynaklı (Common-Source) NMOS yükselteç devresi — Figure 4.14 (nmos_cst_1.png)",
+                nmosFig2Caption: "Şekil 2: Küçük işaret (AC) eşdeğer devresi (nmos_cst_2.png)",
+                nmosStep1: "1. DC Kutuplama ve Q-Noktası (V_GSQ, I_DQ, V_DSQ):",
+                nmosStep2: "2. Küçük İşaret Parametreleri (g_m ve r_o):",
+                nmosStep3: "3. Giriş ve Çıkış Dirençleri (R_i ve R_o):",
+                nmosStep4: "4. Küçük İşaret Gerilim Kazancı (A_v = V_o / V_i):",
+                nmosLlTitle: "DC Yük Doğrusu, Doyum (Saturation) Koşulu ve Q-Noktası Grafiği",
+                nmosLlSummary: "NMOS yükseltecin doğrusal çalışması için Q-noktasının doyum bölgesinde (V_DSQ > V_DS(sat) = V_GSQ - V_TN) kalması gerekir.",
+                nmosFig3Caption: "Şekil 3: NMOS DC Yük Doğrusu, Geçiş Noktası ve Q-Noktası Grafiği (nmos_cst_3.png)",
+                nmosLlStep1: "DC Yük Doğrusu Uç Noktaları ve Eğimi:",
+                nmosLlStep2: "Geçiş Noktası ve Doyum Koşulu:",
                 footerRights: "Her Hakkı Saklıdır.",
                 backToTop: "Yukarı Çık"
             },
@@ -383,6 +523,19 @@
                 vdLlStep1: "Exact Thevenin Equivalent:",
                 vdLlStep2: "Cutoff Region (I_C = 0):",
                 vdLlStep3: "Saturation Region (V_CE ≈ 0 V):",
+                nmosTitle: "Common-Source NMOS Amplifier — Small-Signal Voltage Gain & Input/Output Resistances",
+                nmosSummary: "For Figure 4.14, first solve the DC Q-point (V_GSQ, I_DQ, V_DSQ), then determine the small-signal parameters (g_m, r_o), input resistance (R_i), output resistance (R_o), and voltage gain (A_v = V_o / V_i).",
+                nmosFig1Caption: "Figure 1: Common-source NMOS amplifier circuit — Figure 4.14 (nmos_cst_1.png)",
+                nmosFig2Caption: "Figure 2: Small-signal (AC) equivalent circuit (nmos_cst_2.png)",
+                nmosStep1: "1. DC Bias & Q-Point (V_GSQ, I_DQ, V_DSQ):",
+                nmosStep2: "2. Small-Signal Parameters (g_m and r_o):",
+                nmosStep3: "3. Input & Output Resistances (R_i and R_o):",
+                nmosStep4: "4. Small-Signal Voltage Gain (A_v = V_o / V_i):",
+                nmosLlTitle: "DC Load Line, Saturation Condition & Q-Point Graph",
+                nmosLlSummary: "For linear amplification, the NMOS Q-point must lie in the saturation region (V_DSQ > V_DS(sat) = V_GSQ - V_TN).",
+                nmosFig3Caption: "Figure 3: NMOS DC Load Line, Transition Point & Q-Point Graph (nmos_cst_3.png)",
+                nmosLlStep1: "DC Load-Line Endpoints & Slope:",
+                nmosLlStep2: "Transition Point & Saturation Condition:",
                 footerRights: "All Rights Reserved.",
                 backToTop: "Back to Top"
             }
@@ -392,6 +545,7 @@
         let activeTopicId = null;
         let fbResultsVisible = false;
         let vdResultsVisible = false;
+        let nmosResultsVisible = false;
 
         function renderMath() {
             if (typeof renderMathInElement === "function") {
@@ -526,9 +680,77 @@
             vdLlOut.hidden = false;
         }
 
+        function renderNmosCsResults() {
+            const nmosOut = document.getElementById("nmos-result");
+            const nmosLlOut = document.getElementById("nmos-ll-result");
+
+            if (!nmosResultsVisible) {
+                nmosOut.hidden = true;
+                nmosLlOut.hidden = true;
+                nmosOut.innerHTML = "";
+                nmosLlOut.innerHTML = "";
+                return;
+            }
+
+            const vdd = parseFloat(document.getElementById("nmos-vdd").value) || 0;
+            const rdK = parseFloat(document.getElementById("nmos-rd").value) || 0;
+            const r1K = parseFloat(document.getElementById("nmos-r1").value) || 0;
+            const r2K = parseFloat(document.getElementById("nmos-r2").value) || 0;
+            const rsiK = parseFloat(document.getElementById("nmos-rsi").value) || 0;
+            const vtn = parseFloat(document.getElementById("nmos-vtn").value) || 0;
+            const knMa = parseFloat(document.getElementById("nmos-kn").value) || 0;
+            const lambda = parseFloat(document.getElementById("nmos-lambda").value) || 0;
+
+            const vgsq = (r1K + r2K) > 0 ? (r2K / (r1K + r2K)) * vdd : 0;
+            const vov = vgsq - vtn;
+            const isCutoff = vov <= 0;
+
+            const idqMa = isCutoff ? 0 : knMa * vov * vov;
+            const vdsq = vdd - idqMa * rdK;
+            const isSaturation = !isCutoff && vdsq >= vov;
+
+            const gmMs = isCutoff ? 0 : 2 * knMa * vov;
+            const roK = (lambda > 0 && idqMa > 0) ? (1 / (lambda * idqMa)) : Infinity;
+
+            const riK = (r1K + r2K) > 0 ? (r1K * r2K) / (r1K + r2K) : 0;
+            const roOutK = Number.isFinite(roK) && (roK + rdK) > 0 ? (roK * rdK) / (roK + rdK) : rdK;
+            const inputFactor = (riK + rsiK) > 0 ? (riK / (riK + rsiK)) : 1;
+            const av = -gmMs * roOutK * inputFactor;
+
+            const regionLabel = currentLang === "tr"
+                ? (isCutoff ? "Kesim (Cutoff)" : (isSaturation ? "Doyum (Saturation)" : "Triyot / Doğrusal (Triode)"))
+                : (isCutoff ? "Cutoff" : (isSaturation ? "Saturation" : "Triode / Non-Saturation"));
+
+            const roDisplay = Number.isFinite(roK) ? `${roK.toFixed(1)} k&Omega;` : "&infin;";
+
+            nmosOut.innerHTML =
+                `<strong>DC Q-Noktası:</strong> V<sub>GSQ</sub> = ${vgsq.toFixed(3)} V | I<sub>DQ</sub> = ${idqMa.toFixed(3)} mA | ` +
+                `V<sub>DSQ</sub> = ${vdsq.toFixed(3)} V (${regionLabel})<br>` +
+                `<strong>Küçük İşaret:</strong> g<sub>m</sub> = ${gmMs.toFixed(3)} mA/V | r<sub>o</sub> = ${roDisplay}<br>` +
+                `<strong>Sonuçlar:</strong> R<sub>i</sub> = ${riK.toFixed(2)} k&Omega; | R<sub>o</sub> = ${roOutK.toFixed(2)} k&Omega; | ` +
+                `A<sub>v</sub> = V<sub>o</sub> / V<sub>i</sub> = <strong>${av.toFixed(2)} V/V</strong>`;
+            nmosOut.hidden = false;
+
+            const idMaxMa = rdK > 0 ? vdd / rdK : 0;
+            const vdsSat = Math.max(0, vov);
+
+            nmosLlOut.innerHTML =
+                `I<sub>D(max)</sub> = ${idMaxMa.toFixed(3)} mA | V<sub>DS(cutoff)</sub> = ${vdd.toFixed(2)} V | ` +
+                `V<sub>DS(sat)</sub> = V<sub>GSQ</sub> &minus; V<sub>TN</sub> = ${vdsSat.toFixed(3)} V<br>` +
+                (isSaturation
+                    ? (currentLang === "tr"
+                        ? `V<sub>DSQ</sub> (${vdsq.toFixed(2)} V) &ge; V<sub>DS(sat)</sub> (${vdsSat.toFixed(2)} V) &rarr; Doyum koşulu sağlandı.`
+                        : `V<sub>DSQ</sub> (${vdsq.toFixed(2)} V) &ge; V<sub>DS(sat)</sub> (${vdsSat.toFixed(2)} V) &rarr; Saturation condition satisfied.`)
+                    : (currentLang === "tr"
+                        ? `Uyarı: Transistör doyum bölgesinde değil (V<sub>DSQ</sub> &lt; V<sub>DS(sat)</sub>).`
+                        : `Warning: Transistor is not in saturation (V<sub>DSQ</sub> &lt; V<sub>DS(sat)</sub>).`));
+            nmosLlOut.hidden = false;
+        }
+
         function renderAllNumericalResults() {
             renderFixedBiasResults();
             renderVoltageDividerResults();
+            renderNmosCsResults();
         }
 
         function renderTableOfContents() {
@@ -637,6 +859,11 @@
             renderVoltageDividerResults();
         });
 
+        document.getElementById("nmos-calc-btn").addEventListener("click", () => {
+            nmosResultsVisible = true;
+            renderNmosCsResults();
+        });
+
         document.querySelectorAll("#panel-fixed-bias-bjt input").forEach(input => {
             input.addEventListener("input", () => {
                 if (fbResultsVisible) {
@@ -649,6 +876,14 @@
             input.addEventListener("input", () => {
                 if (vdResultsVisible) {
                     renderVoltageDividerResults();
+                }
+            });
+        });
+
+        document.querySelectorAll("#panel-nmos-cs-1 input").forEach(input => {
+            input.addEventListener("input", () => {
+                if (nmosResultsVisible) {
+                    renderNmosCsResults();
                 }
             });
         });
