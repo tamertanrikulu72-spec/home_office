@@ -86,7 +86,8 @@
             margin: 0;
         }
         .elec-schematic-pair img,
-        #panel-nmos-cs-1 .elec-schematic img {
+        #panel-nmos-cs-1 .elec-schematic img,
+        #panel-pmos-source-follower .elec-schematic img {
             max-width: 100%;
             max-height: 250px;
             width: auto;
@@ -380,6 +381,94 @@
                     <div id="nmos-ll-result" class="elec-result" aria-live="polite" hidden></div>
                 </article>
             </div>
+
+            <!-- TOPIC 4: PMOS Source Follower (Figure 4.20 / Example 4.5) -->
+            <div id="panel-pmos-source-follower" class="electronics-grid topic-panel" hidden>
+                <article id="pmos-sfc-main" class="elec-card">
+                    <h2 data-i18n="pmosTitle">PMOS Kaynak İzleyici (Source Follower) — Gerilim Kazancı, Akım Kazancı, Giriş ve Çıkış Dirençleri</h2>
+                    <p class="elec-summary" data-i18n="pmosSummary">Figure 4.20 ve Example 4.5 devre parametreleri için transkondüktansı ($g_m$), giriş direncini ($R_i$), çıkış direncini ($R_o$), gerilim kazancını ($A_v$) ve akım kazancını ($A_i$) adım adım hesaplayın.</p>
+
+                    <figure class="elec-schematic">
+                        <img src="/pictures/electronics/pmos_sfc_1.png" alt="Figure 4.20(a) PMOS devre şeması ve Figure 4.20(b) küçük işaret eşdeğer devresi" loading="lazy">
+                        <figcaption data-i18n="pmosFigCaption">Şekil 1: PMOS devre şeması (a) ve küçük işaret eşdeğer devresi (b) — Figure 4.20 / Example 4.5 (pmos_sfc_1.png)</figcaption>
+                    </figure>
+
+                    <ol class="elec-steps">
+                        <li><strong data-i18n="pmosStep1">1. Transkondüktans ($g_m$) ve Çıkış İç Direnci ($r_o$):</strong>
+                            $$g_m = 2\sqrt{K_p I_{DQ}} = 2 K_p |V_{SGQ} + V_{TP}|, \quad r_o = \frac{1}{\lambda I_{DQ}}$$
+                        </li>
+                        <li><strong data-i18n="pmosStep2">2. Giriş Direnci ($R_i$):</strong>
+                            $$R_i = R_1 \parallel R_2 = \frac{R_1 R_2}{R_1 + R_2}$$
+                        </li>
+                        <li><strong data-i18n="pmosStep3">3. Çıkış Direnci ($R_o$):</strong>
+                            $$R_o = R_D \parallel r_o \quad (\lambda = 0 \text{ için } r_o \to \infty \implies R_o = R_D)$$
+                        </li>
+                        <li><strong data-i18n="pmosStep4">4. Küçük İşaret Gerilim Kazancı ($A_v = V_o / V_i$):</strong>
+                            $$V_o = +g_m V_{sg} (R_D \parallel r_o), \quad V_i = -V_{sg} - g_m V_{sg} R_S \implies V_{sg} = \frac{-V_i}{1 + g_m R_S}$$
+                            $$A_v = \frac{V_o}{V_i} = \frac{-g_m (R_D \parallel r_o)}{1 + g_m R_S}$$
+                        </li>
+                        <li><strong data-i18n="pmosStep5">5. Küçük İşaret Akım Kazancı ($A_i = I_o / I_i$):</strong>
+                            $$I_i = \frac{V_i}{R_i}, \quad I_o = \frac{V_o}{R_D \parallel r_o} \implies A_i = \frac{I_o}{I_i} = A_v \left(\frac{R_i}{R_D \parallel r_o}\right) = \frac{-g_m R_i}{1 + g_m R_S}$$
+                        </li>
+                    </ol>
+
+                    <div class="elec-calc-grid">
+                        <div>
+                            <label for="pmos-r1">R<sub>1</sub> (k&Omega;)</label>
+                            <input type="number" id="pmos-r1" value="100" step="1">
+                        </div>
+                        <div>
+                            <label for="pmos-r2">R<sub>2</sub> (k&Omega;)</label>
+                            <input type="number" id="pmos-r2" value="200" step="1">
+                        </div>
+                        <div>
+                            <label for="pmos-rs">R<sub>S</sub> (k&Omega;)</label>
+                            <input type="number" id="pmos-rs" value="3" step="0.5">
+                        </div>
+                        <div>
+                            <label for="pmos-rd">R<sub>D</sub> (k&Omega;)</label>
+                            <input type="number" id="pmos-rd" value="10" step="0.5">
+                        </div>
+                        <div>
+                            <label for="pmos-idq">I<sub>DQ</sub> (mA)</label>
+                            <input type="number" id="pmos-idq" value="0.297" step="0.001">
+                        </div>
+                        <div>
+                            <label for="pmos-kp">K<sub>p</sub> (mA/V<sup>2</sup>)</label>
+                            <input type="number" id="pmos-kp" value="0.80" step="0.05">
+                        </div>
+                        <div>
+                            <label for="pmos-vtp">V<sub>TP</sub> (V)</label>
+                            <input type="number" id="pmos-vtp" value="-0.5" step="0.05">
+                        </div>
+                        <div>
+                            <label for="pmos-lambda">&lambda; (V<sup>&minus;1</sup>)</label>
+                            <input type="number" id="pmos-lambda" value="0" step="0.005">
+                        </div>
+                    </div>
+
+                    <div class="elec-actions">
+                        <button type="button" id="pmos-calc-btn" class="btn btn-primary" data-i18n="btnCalculate">Sonuçları Göster</button>
+                    </div>
+                    <div id="pmos-result" class="elec-result" aria-live="polite" hidden></div>
+                </article>
+
+                <article id="pmos-details" class="elec-card">
+                    <h2 data-i18n="pmosDetTitle">Ayrıntılı Ara Büyüklükler ($g_m, V_{sg}/V_i, I_i, I_o$)</h2>
+                    <p class="elec-summary" data-i18n="pmosDetSummary">Kapı-kaynak çevresi ($V_{sg}$), giriş akımı ($I_i$) ve çıkış akımı ($I_o$) bağıntılarının sayısal ara değerlerini inceleyin.</p>
+
+                    <ol class="elec-steps">
+                        <li><strong data-i18n="pmosDetStep1">Aşırı Gerilim (Overdrive) ve $g_m$:</strong>
+                            $$|V_{SGQ} + V_{TP}| = \sqrt{\frac{I_{DQ}}{K_p}}, \quad g_m = 2\sqrt{K_p I_{DQ}}$$
+                        </li>
+                        <li><strong data-i18n="pmosDetStep2">Giriş ve Çıkış Akım Oranları:</strong>
+                            $$I_i = \frac{V_i}{R_i}, \quad I_o = \frac{V_o}{R_D \parallel r_o}, \quad \frac{I_o}{I_i} = A_v \frac{R_i}{R_D \parallel r_o}$$
+                        </li>
+                    </ol>
+
+                    <div id="pmos-det-result" class="elec-result" aria-live="polite" hidden></div>
+                </article>
+            </div>
         </div>
     </section>
 
@@ -435,6 +524,19 @@
                     title: "nmos/ common source transistor-1",
                     shortDesc: "Common-source NMOS amplifier (Figure 4.14): Q-point, g_m, r_o, R_i, R_o, and small-signal voltage gain A_v."
                 }
+            },
+            {
+                id: "pmos-source-follower",
+                panelId: "panel-pmos-source-follower",
+                code: "KONU 04",
+                tr: {
+                    title: "pmos source follower",
+                    shortDesc: "PMOS devre analizi (Figure 4.20 / Example 4.5): Gerilim kazancı A_v, akım kazancı A_i, giriş direnci R_i ve çıkış direnci R_o."
+                },
+                en: {
+                    title: "pmos source follower",
+                    shortDesc: "PMOS circuit analysis (Figure 4.20 / Example 4.5): Voltage gain A_v, current gain A_i, input resistance R_i, and output resistance R_o."
+                }
             }
         ];
 
@@ -486,6 +588,18 @@
                 nmosFig3Caption: "Şekil 3: NMOS DC Yük Doğrusu, Geçiş Noktası ve Q-Noktası Grafiği (nmos_cst_3.png)",
                 nmosLlStep1: "DC Yük Doğrusu Uç Noktaları ve Eğimi:",
                 nmosLlStep2: "Geçiş Noktası ve Doyum Koşulu:",
+                pmosTitle: "PMOS Kaynak İzleyici (Source Follower) — Gerilim Kazancı, Akım Kazancı, Giriş ve Çıkış Dirençleri",
+                pmosSummary: "Figure 4.20 ve Example 4.5 devre parametreleri için transkondüktansı (g_m), giriş direncini (R_i), çıkış direncini (R_o), gerilim kazancını (A_v) ve akım kazancını (A_i) adım adım hesaplayın.",
+                pmosFigCaption: "Şekil 1: PMOS devre şeması (a) ve küçük işaret eşdeğer devresi (b) — Figure 4.20 / Example 4.5 (pmos_sfc_1.png)",
+                pmosStep1: "1. Transkondüktans (g_m) ve Çıkış İç Direnci (r_o):",
+                pmosStep2: "2. Giriş Direnci (R_i):",
+                pmosStep3: "3. Çıkış Direnci (R_o):",
+                pmosStep4: "4. Küçük İşaret Gerilim Kazancı (A_v = V_o / V_i):",
+                pmosStep5: "5. Küçük İşaret Akım Kazancı (A_i = I_o / I_i):",
+                pmosDetTitle: "Ayrıntılı Ara Büyüklükler (g_m, V_sg/V_i, I_i, I_o)",
+                pmosDetSummary: "Kapı-kaynak çevresi (V_sg), giriş akımı (I_i) ve çıkış akımı (I_o) bağıntılarının sayısal ara değerlerini inceleyin.",
+                pmosDetStep1: "Aşırı Gerilim (Overdrive) ve g_m:",
+                pmosDetStep2: "Giriş ve Çıkış Akım Oranları:",
                 footerRights: "Her Hakkı Saklıdır.",
                 backToTop: "Yukarı Çık"
             },
@@ -536,6 +650,18 @@
                 nmosFig3Caption: "Figure 3: NMOS DC Load Line, Transition Point & Q-Point Graph (nmos_cst_3.png)",
                 nmosLlStep1: "DC Load-Line Endpoints & Slope:",
                 nmosLlStep2: "Transition Point & Saturation Condition:",
+                pmosTitle: "PMOS Source Follower — Voltage Gain, Current Gain, Input & Output Resistances",
+                pmosSummary: "For Figure 4.20 and Example 4.5, compute transconductance (g_m), input resistance (R_i), output resistance (R_o), voltage gain (A_v), and current gain (A_i) in detail.",
+                pmosFigCaption: "Figure 1: PMOS circuit schematic (a) and small-signal equivalent circuit (b) — Figure 4.20 / Example 4.5 (pmos_sfc_1.png)",
+                pmosStep1: "1. Transconductance (g_m) & Output Intrinsic Resistance (r_o):",
+                pmosStep2: "2. Input Resistance (R_i):",
+                pmosStep3: "3. Output Resistance (R_o):",
+                pmosStep4: "4. Small-Signal Voltage Gain (A_v = V_o / V_i):",
+                pmosStep5: "5. Small-Signal Current Gain (A_i = I_o / I_i):",
+                pmosDetTitle: "Detailed Intermediate Quantities (g_m, V_sg/V_i, I_i, I_o)",
+                pmosDetSummary: "Inspect intermediate gate-source loop ratio, input current, and output current expressions.",
+                pmosDetStep1: "Overdrive Voltage & g_m:",
+                pmosDetStep2: "Input & Output Current Ratios:",
                 footerRights: "All Rights Reserved.",
                 backToTop: "Back to Top"
             }
@@ -546,6 +672,7 @@
         let fbResultsVisible = false;
         let vdResultsVisible = false;
         let nmosResultsVisible = false;
+        let pmosResultsVisible = false;
 
         function renderMath() {
             if (typeof renderMathInElement === "function") {
@@ -747,10 +874,64 @@
             nmosLlOut.hidden = false;
         }
 
+        function renderPmosSourceFollowerResults() {
+            const pmosOut = document.getElementById("pmos-result");
+            const pmosDetOut = document.getElementById("pmos-det-result");
+
+            if (!pmosResultsVisible) {
+                pmosOut.hidden = true;
+                pmosDetOut.hidden = true;
+                pmosOut.innerHTML = "";
+                pmosDetOut.innerHTML = "";
+                return;
+            }
+
+            const r1K = Math.max(0, parseFloat(document.getElementById("pmos-r1").value) || 0);
+            const r2K = Math.max(0, parseFloat(document.getElementById("pmos-r2").value) || 0);
+            const rsK = Math.max(0, parseFloat(document.getElementById("pmos-rs").value) || 0);
+            const rdK = Math.max(0, parseFloat(document.getElementById("pmos-rd").value) || 0);
+            const idqMa = Math.max(0, parseFloat(document.getElementById("pmos-idq").value) || 0);
+            const kpMa = Math.max(0, parseFloat(document.getElementById("pmos-kp").value) || 0);
+            const lambda = Math.max(0, parseFloat(document.getElementById("pmos-lambda").value) || 0);
+
+            const riK = (r1K + r2K) > 0 ? (r1K * r2K) / (r1K + r2K) : 0;
+            const gmMs = 2 * Math.sqrt(Math.max(0, kpMa * idqMa));
+            const roSmallK = (lambda > 0 && idqMa > 0) ? (1 / (lambda * idqMa)) : Infinity;
+
+            const roK = Number.isFinite(roSmallK)
+                ? ((roSmallK + rdK) > 0 ? (roSmallK * rdK) / (roSmallK + rdK) : 0)
+                : rdK;
+
+            const denomLoop = 1 + gmMs * rsK;
+            const av = denomLoop > 0 ? (-gmMs * roK) / denomLoop : 0;
+            const ai = denomLoop > 0 ? (-gmMs * riK) / denomLoop : 0;
+
+            const roSmallText = Number.isFinite(roSmallK) ? `${roSmallK.toFixed(1)} k&Omega;` : "&infin;";
+
+            pmosOut.innerHTML =
+                `<strong>Giriş Direnci (R<sub>i</sub>):</strong> ${riK.toFixed(2)} k&Omega; | ` +
+                `<strong>Çıkış Direnci (R<sub>o</sub>):</strong> ${roK.toFixed(2)} k&Omega; (r<sub>o</sub> = ${roSmallText})<br>` +
+                `<strong>Gerilim Kazancı (A<sub>v</sub> = V<sub>o</sub> / V<sub>i</sub>):</strong> <strong>${av.toFixed(3)} V/V</strong><br>` +
+                `<strong>Akım Kazancı (A<sub>i</sub> = I<sub>o</sub> / I<sub>i</sub>):</strong> <strong>${ai.toFixed(2)} A/A</strong>`;
+            pmosOut.hidden = false;
+
+            const vovMag = kpMa > 0 ? Math.sqrt(idqMa / kpMa) : 0;
+            const vsgOverVi = denomLoop > 0 ? (-1 / denomLoop) : 0;
+            const ioOverIi = roK > 0 ? (av * (riK / roK)) : 0;
+
+            pmosDetOut.innerHTML =
+                `g<sub>m</sub> = <strong>${gmMs.toFixed(3)} mA/V</strong> | |V<sub>SGQ</sub> + V<sub>TP</sub>| = ${vovMag.toFixed(3)} V<br>` +
+                `V<sub>sg</sub> / V<sub>i</sub> = ${vsgOverVi.toFixed(4)} V/V | ` +
+                `I<sub>i</sub> = V<sub>i</sub> / (${riK.toFixed(2)} k&Omega;) | ` +
+                `I<sub>o</sub> / I<sub>i</sub> = <strong>${ioOverIi.toFixed(2)} A/A</strong>`;
+            pmosDetOut.hidden = false;
+        }
+
         function renderAllNumericalResults() {
             renderFixedBiasResults();
             renderVoltageDividerResults();
             renderNmosCsResults();
+            renderPmosSourceFollowerResults();
         }
 
         function renderTableOfContents() {
@@ -864,6 +1045,11 @@
             renderNmosCsResults();
         });
 
+        document.getElementById("pmos-calc-btn").addEventListener("click", () => {
+            pmosResultsVisible = true;
+            renderPmosSourceFollowerResults();
+        });
+
         document.querySelectorAll("#panel-fixed-bias-bjt input").forEach(input => {
             input.addEventListener("input", () => {
                 if (fbResultsVisible) {
@@ -884,6 +1070,14 @@
             input.addEventListener("input", () => {
                 if (nmosResultsVisible) {
                     renderNmosCsResults();
+                }
+            });
+        });
+
+        document.querySelectorAll("#panel-pmos-source-follower input").forEach(input => {
+            input.addEventListener("input", () => {
+                if (pmosResultsVisible) {
+                    renderPmosSourceFollowerResults();
                 }
             });
         });
